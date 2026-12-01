@@ -118,59 +118,7 @@
   border-radius: 50%;
 }
 
-/* --- HERO SECTION --- */
-.cf-hero {
-  background-color: var(--cf-surface-hero);
-  border: 1px solid var(--cf-border);
-  border-radius: 24px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--cf-shadow-sm);
-}
-/* Subtle decorative background element */
-.cf-hero::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, var(--cf-primary-alpha) 0%, transparent 60%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cf-hero-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-@media (min-width: 768px) {
-  .cf-hero-content {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-.cf-hero-text { flex: 1; }
-.cf-hero-stats {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  background-color: var(--cf-surface);
-  padding: 1rem 1.5rem;
-  border-radius: 16px;
-  border: 1px solid var(--cf-border);
-  box-shadow: var(--cf-shadow-sm);
-}
+.cf-page-overview { display: flex; flex-direction: column; gap: 22px; }
 
 /* Circular Progress */
 .cf-progress-circle-wrap {
@@ -203,19 +151,6 @@
 }
 .cf-hero-stat-info { display: flex; flex-direction: column; }
 .cf-hero-stat-value { font-size: 1.5rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
-
-.cf-hero-metrics-bar {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--cf-divider);
-  position: relative;
-  z-index: 1;
-}
-.cf-metric-mini { display: flex; flex-direction: column; gap: 0.25rem; }
-.cf-metric-val { font-size: 1.125rem; font-weight: 700; color: var(--cf-text-primary); }
-.cf-metric-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cf-text-muted); }
 
 /* --- MAIN GRID COMPOSITION --- */
 .cf-dashboard-grid {
@@ -359,11 +294,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 1.5rem;
-  background-color: var(--cf-surface);
-  border-radius: 20px;
-  border: 1px solid var(--cf-border);
-  box-shadow: var(--cf-shadow-sm);
+  gap: 0.25rem;
+  width: 100%;
 }
 .cf-day-col {
   display: flex;

@@ -23,20 +23,29 @@
   gap: 1rem;
 }
 .corefit-header__brand {
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.04em;
-  color: var(--cf-text-primary);
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
   text-decoration: none;
+  flex: 0 0 auto;
 }
-.corefit-header__brand-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--cf-primary);
-  border-radius: 50%;
+.corefit-header__brand img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .corefit-header__brand {
+    width: 42px;
+    height: 42px;
+  }
+  .corefit-header__brand img {
+    width: 42px;
+    height: 42px;
+  }
 }
 .corefit-header__nav {
   display: none;

@@ -27,23 +27,15 @@
 .cf-student-brand {
   display: flex;
   align-items: center;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -1.2px;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
 }
-.cf-student-brand > svg {
-  margin-right: 12px;
-  color: #91b865;
-}
-.cf-student-brand span {
-  font-weight: 400;
-}
-.cf-student-brand i {
-  background: #91b865;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  margin: 0 0 13px 4px;
+.cf-student-brand img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
 }
 .cf-student-area {
   font-size: 9px;
@@ -417,6 +409,12 @@
   font-weight: 700;
   letter-spacing: -0.4px;
 }
+.cf-student-footer-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
 .cf-student-back {
   border: 1px solid var(--student-border);
   border-radius: 8px;
@@ -653,7 +651,12 @@
     margin-bottom: 28px;
   }
   .cf-student-brand {
-    font-size: 21px;
+    width: 44px;
+    height: 44px;
+  }
+  .cf-student-brand img {
+    width: 44px;
+    height: 44px;
   }
   .cf-student-area {
     display: none;

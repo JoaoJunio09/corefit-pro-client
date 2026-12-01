@@ -27,6 +27,12 @@
   max-width: none;
 }
 
+.cf-alunos-page .cf-alunos-library {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
 /* Header Controls */
 .cf-alunos-page .cf-header {
   display: flex;
@@ -69,16 +75,10 @@
 }
 
 /* Toolbar: Search and Filters */
-.cf-alunos-page .cf-alunos-actions {
-  display: flex;
-  margin-bottom: 30px;
-}
-
 .cf-alunos-page .cf-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--cf-space-md);
-  margin-bottom: var(--cf-space-xl);
   align-items: center;
   justify-content: space-between;
 }
@@ -144,12 +144,12 @@
 .cf-alunos-page .cf-alunos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--cf-space-lg);
+  gap: 18px;
 }
 .cf-alunos-page .cf-aluno-card {
   background: var(--cf-surface);
   border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-lg);
+  border-radius: var(--cf-radius-xl);
   padding: var(--cf-space-lg);
   cursor: pointer;
   transition: transform var(--cf-transition-fast), box-shadow var(--cf-transition-fast), border-color var(--cf-transition-fast);
@@ -161,6 +161,14 @@
   transform: translateY(-3px);
   box-shadow: var(--cf-shadow-md);
   border-color: var(--cf-primary);
+}
+.cf-alunos-page .cf-aluno-card:focus-visible {
+  outline: 2px solid var(--cf-primary);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .cf-alunos-page .cf-alunos-grid { grid-template-columns: minmax(0, 1fr); }
+  .cf-alunos-page .cf-search-box { min-width: 0; }
 }
 .cf-alunos-page .cf-card-header {
   display: flex;

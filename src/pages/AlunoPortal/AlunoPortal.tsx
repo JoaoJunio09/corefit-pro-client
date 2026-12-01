@@ -17,8 +17,10 @@ import {
 import { Link } from "react-router-dom";
 import { useThemeContext } from "../../context/ThemeContext";
 import ExerciseMedia from "../../components/ExerciseMedia";
+import corefitproSymbol from "../../assets/corefitpro-symbol.png";
 import useAlunoPortal from "./hooks/useAlunoPortal";
 import "./AlunoPortal.css";
+import "./AlunoPortal.theme.css";
 
 export default function AlunoPortal() {
   const portal = useAlunoPortal();
@@ -38,9 +40,7 @@ export default function AlunoPortal() {
       <div className="cf-student-shell">
         <header className="cf-student-header">
           <Link to="/aluno" className="cf-student-brand">
-            <Dumbbell size={23} />
-            corefit<span>pro</span>
-            <i />
+            <img src={corefitproSymbol} alt="CorefitPro" />
           </Link>
           <span className="cf-student-area">ESPAÇO DO ALUNO</span>
           <div className="cf-student-header-actions">
@@ -380,7 +380,7 @@ export default function AlunoPortal() {
           </main>
         )}
         <footer className="cf-student-footer">
-          <span>corefitpro</span>
+          <img className="cf-student-footer-logo" src={corefitproSymbol} alt="CorefitPro" />
           <span>Planeje. Treine. Evolua.</span>
         </footer>
       </div>

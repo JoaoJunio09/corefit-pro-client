@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Menu, X, Moon, Sun, LogOut } from 'lucide-react';
 import { useThemeContext } from '../context/ThemeContext';
 import { useAuthContext } from '../context/AuthContext';
+import corefitproSymbol from '../assets/corefitpro-symbol.png';
 import './Header.css';
 
 export type HeaderActiveRoute = 'dashboard' | 'alunos' | 'treinamentos' | 'exercicios' | 'mais';
@@ -24,7 +25,9 @@ export function Header({ active }: { active?: HeaderActiveRoute }) {
     className={`corefit-header__nav-item ${active === link.key ? 'active' : ''}`} onClick={() => setMobileOpen(false)}>{link.label}</Link>);
   return <header className="corefit-header">
     <div className="corefit-header__inner">
-      <Link to="/personal/dashboard" className="corefit-header__brand">CoreFit<span style={{ fontWeight: 400 }}>Pro</span><div className="corefit-header__brand-dot" /></Link>
+      <Link to="/personal/dashboard" className="corefit-header__brand">
+        <img src={corefitproSymbol} alt="CorefitPro" />
+      </Link>
       <nav className="corefit-header__nav" aria-label="Menu principal">{links}</nav>
       <div className="corefit-header__actions">
         <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} className="cf-btn-icon" aria-label="Alternar tema">{theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}</button>

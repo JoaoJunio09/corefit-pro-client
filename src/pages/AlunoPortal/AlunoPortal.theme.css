@@ -1,0 +1,161 @@
+.cf-student-app {
+  --student-accent: var(--cf-primary);
+  --student-ink: #fff;
+  --student-bg: var(--cf-bg);
+  --student-surface: var(--cf-surface);
+  --student-text: var(--cf-text-primary);
+  --student-muted: var(--cf-text-secondary);
+  --student-border: var(--cf-border);
+  background: var(--cf-bg);
+  color: var(--cf-text-primary);
+}
+.cf-student-shell { width: min(1400px, 100%); padding: 24px; }
+.cf-student-header {
+  position: sticky; top: 16px; z-index: 20;
+  height: 72px; gap: 20px; padding: 0 24px; margin-bottom: 32px;
+  border: 1px solid var(--cf-border); border-radius: 20px;
+  background: var(--cf-surface-elevated); box-shadow: var(--cf-shadow-sm);
+}
+.cf-student-area { color: var(--cf-text-secondary); border-left-color: var(--cf-border); }
+.cf-student-header-actions button {
+  border-color: var(--cf-border); background: var(--cf-surface);
+  color: var(--cf-text-secondary);
+}
+.cf-student-header-actions button:hover { background: var(--cf-surface-hover); color: var(--cf-primary); border-color: var(--cf-border-strong); }
+.cf-student-intro { margin-bottom: 24px; }
+.cf-student-eyebrow { color: var(--cf-primary); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.cf-student-intro h1 { font-size: clamp(28px, 3vw, 36px); color: var(--cf-text-primary); }
+.cf-student-intro p, .cf-student-week-label { color: var(--cf-text-secondary); }
+.cf-student-overview { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 18px; }
+.cf-student-today, .cf-student-progress, .cf-student-plan,
+.cf-student-day, .cf-student-exercise, .cf-student-completion,
+.cf-student-empty {
+  background: var(--cf-surface); border: 1px solid var(--cf-border);
+  border-radius: 20px; box-shadow: var(--cf-shadow-sm);
+  color: var(--cf-text-primary);
+}
+.cf-student-today { padding: 30px 34px; min-height: 260px; }
+.cf-student-today::after {
+  border: 0; box-shadow: none;
+  background: radial-gradient(circle, var(--cf-primary-alpha), transparent 70%);
+}
+.cf-student-today .cf-student-eyebrow { color: var(--cf-primary); }
+.cf-student-today h2 { color: var(--cf-text-primary); }
+.cf-student-today p { color: var(--cf-text-secondary); }
+.cf-student-button {
+  gap: 10px; border-radius: 999px; background: var(--cf-primary);
+  color: #fff; box-shadow: 0 4px 12px var(--cf-primary-alpha);
+}
+.cf-student-button:hover { background: var(--cf-primary-hover); }
+.cf-student-rest-leaf { color: var(--cf-primary); }
+.cf-student-progress { padding: 28px 30px; }
+.cf-student-progress-top, .cf-student-progress p,
+.cf-student-progress > span, .cf-student-progress small { color: var(--cf-text-secondary); }
+.cf-student-progress > strong { color: var(--cf-text-primary); }
+.cf-student-progress-bar { background: var(--cf-border); }
+.cf-student-progress-bar span { background: linear-gradient(90deg, var(--cf-primary), var(--cf-accent)); }
+.cf-student-plan { margin: 18px 0 32px; }
+.cf-student-plan > div, .cf-student-plan dt { color: var(--cf-text-secondary); }
+.cf-student-plan h2, .cf-student-plan dd { color: var(--cf-text-primary); }
+.cf-student-section-title h2 { color: var(--cf-text-primary); }
+.cf-student-section-title > span { color: var(--cf-text-secondary); }
+.cf-student-days { gap: 12px; }
+.cf-student-day-label { border-bottom-color: var(--cf-divider); color: var(--cf-text-secondary); }
+.cf-student-day-label > span:first-child { color: var(--cf-text-primary); }
+.cf-student-day-label > b { background: var(--cf-primary-light); color: var(--cf-primary); }
+.cf-student-day-status, .cf-student-day p { color: var(--cf-text-secondary); }
+.cf-student-day h3, .cf-student-day button { color: var(--cf-text-primary); }
+.cf-student-day button:hover { color: var(--cf-primary); }
+.cf-student-day.is-today { border-color: var(--cf-primary); box-shadow: 0 0 0 2px var(--cf-primary-alpha); }
+.cf-student-day.is-completed .cf-student-day-status { color: var(--cf-status-completed); }
+.cf-student-day.is-rest { background: var(--cf-surface-hover); }
+.cf-student-empty > svg, .cf-student-detail-icon,
+.cf-student-exercise-title > span { color: var(--cf-primary); }
+.cf-student-footer { border-top-color: var(--cf-border); color: var(--cf-text-muted); }
+.cf-student-back {
+  border-color: var(--cf-border); border-radius: 999px;
+  background: var(--cf-surface); color: var(--cf-text-primary);
+}
+.cf-student-back:hover { border-color: var(--cf-primary); color: var(--cf-primary); }
+.cf-student-detail-heading h1 { color: var(--cf-text-primary); }
+.cf-student-detail-heading p { color: var(--cf-text-secondary); }
+.cf-student-chips > span { border-color: var(--cf-border); background: var(--cf-primary-light); color: var(--cf-primary); }
+.cf-student-workout-guide { border-block-color: var(--cf-border); }
+.cf-student-workout-guide p, .cf-student-exercise-title p,
+.cf-student-prescription span, .cf-student-completion p { color: var(--cf-text-secondary); }
+.cf-student-exercise h2, .cf-student-completion strong { color: var(--cf-text-primary); }
+.cf-student-prescription { border-block-color: var(--cf-divider); }
+.cf-exercise-photo, .cf-exercise-video { border-color: var(--cf-border); background: var(--cf-bg); }
+.cf-student-completion.is-completed { border-color: var(--cf-status-completed); }
+.cf-student-completion.is-completed > div > svg { color: var(--cf-status-completed); }
+.cf-student-error { color: var(--cf-alert-high); border-color: var(--cf-alert-high); background: var(--cf-alert-high-bg); }
+.cf-student-app :focus-visible { outline: 2px solid var(--cf-primary); outline-offset: 3px; }
+
+/* Tipografia, ritmo e controles do shell de portal */
+.cf-student-shell { padding: 24px 24px 56px; }
+.cf-student-header-actions button { width: 42px; height: 42px; }
+.cf-student-area { font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+.cf-student-intro { margin-bottom: 30px; }
+.cf-student-intro h1 { font-size: clamp(30px, 3vw, 40px); letter-spacing: -.035em; }
+.cf-student-intro p { font-size: 15px; line-height: 1.6; }
+.cf-student-week-label { font-size: 13px; }
+.cf-student-overview { gap: 24px; }
+.cf-student-today { padding: 32px; min-height: 290px; }
+.cf-student-today h2 { font-size: clamp(26px, 2.5vw, 34px); }
+.cf-student-today p { font-size: 15px; line-height: 1.6; }
+.cf-student-button { min-height: 46px; padding: 12px 20px; font-size: 14px; }
+.cf-student-progress { padding: 30px; }
+.cf-student-progress-top { font-size: 12px; letter-spacing: .08em; }
+.cf-student-progress > strong { font-size: clamp(54px, 5vw, 70px); }
+.cf-student-progress p { font-size: 14px; }
+.cf-student-progress > span { font-size: 13px; }
+.cf-student-plan { gap: 14px 28px; padding: 28px 32px; }
+.cf-student-plan > div { font-size: 11px; }
+.cf-student-plan h2 { font-size: 20px; line-height: 1.4; }
+.cf-student-plan dt { font-size: 12px; }
+.cf-student-plan dd { font-size: 15px; line-height: 1.5; }
+.cf-student-section-title h2 { font-size: 22px; }
+.cf-student-section-title > span { font-size: 13px; }
+.cf-student-day-label { min-height: 54px; padding: 14px; font-size: 12px; }
+.cf-student-day-label > span:nth-child(2) { font-size: 11px; }
+.cf-student-day-label > b { padding: 3px 6px; border-radius: 6px; font-size: 10px; }
+.cf-student-day-body { min-height: 190px; padding: 18px 14px; }
+.cf-student-day-status { font-size: 11px; }
+.cf-student-day h3 { font-size: 15px; line-height: 1.35; }
+.cf-student-day p { font-size: 12px; line-height: 1.5; }
+.cf-student-day button { font-size: 12px; font-weight: 700; }
+.cf-student-state h1, .cf-student-state h2 { font-size: 26px; }
+.cf-student-state p { font-size: 15px; }
+.cf-student-back { min-height: 42px; font-size: 14px; }
+.cf-student-detail-heading h1 { font-size: clamp(28px, 3vw, 38px); }
+.cf-student-detail-heading p { font-size: 15px; line-height: 1.6; }
+.cf-student-chips > span { padding: 7px 11px; font-size: 12px; }
+.cf-student-workout-guide > span { font-size: 15px; }
+.cf-student-workout-guide p { font-size: 13px; }
+.cf-student-exercise { padding: 26px; }
+.cf-student-exercise-title > span { font-size: 24px; }
+.cf-student-exercise h2 { font-size: 19px; }
+.cf-student-exercise-title p { font-size: 13px; }
+.cf-student-prescription strong { font-size: 29px; }
+.cf-student-prescription span { font-size: 13px; }
+.cf-media-placeholder { font-size: 13px; }
+.cf-student-completion strong { font-size: 16px; }
+.cf-student-completion p { font-size: 13px; }
+.cf-student-footer { font-size: 12px; }
+@media (max-width: 900px) {
+  .cf-student-overview { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .cf-student-shell { padding: 16px 16px 40px; }
+  .cf-student-header { top: 8px; height: 68px; padding: 0 14px; margin-bottom: 26px; }
+  .cf-student-today { padding: 26px; }
+  .cf-student-progress { padding: 22px 25px; }
+  .cf-student-intro h1 { font-size: 30px; }
+  .cf-student-today h2 { font-size: 28px; }
+  .cf-student-progress > strong { font-size: 54px; }
+  .cf-student-plan { padding: 24px; }
+  .cf-student-plan h2 { font-size: 20px; }
+  .cf-student-day-label { padding: 12px; }
+  .cf-student-day-body { padding: 14px 12px; }
+  .cf-student-exercise { padding: 20px; }
+}

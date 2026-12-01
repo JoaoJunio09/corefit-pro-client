@@ -2,6 +2,12 @@
 
 Plataforma de gestão de alunos, avaliações físicas, exercícios e planos de treino.
 
+## Padrão de layout para aplicativos e sistemas
+
+A especificação neutra de layouts, shells, componentes, temas, responsividade e arquitetura visual está em [`docs/PADRAO-DE-LAYOUT-PARA-APLICATIVOS-E-SISTEMAS.md`](docs/PADRAO-DE-LAYOUT-PARA-APLICATIVOS-E-SISTEMAS.md). Ela usa o CorefitPro como referência canônica para preservar estrutura, proporções e comportamento. O arquivo [`docs/templates/app-theme-template.css`](docs/templates/app-theme-template.css) oferece tokens genéricos `--ui-*` com os valores visuais fiéis da implementação atual.
+
+O inventário dos 53 exercícios oficiais, as dimensões, os formatos e os nomes recomendados para os arquivos de imagem estão em [`docs/PACK-DE-IMAGENS-DOS-EXERCICIOS.md`](docs/PACK-DE-IMAGENS-DOS-EXERCICIOS.md).
+
 ## Executar
 
 1. Inicie o PostgreSQL e o backend em `C:\Projects\ws-intelliJ\corefitpro`.

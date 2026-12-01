@@ -49,31 +49,20 @@ export default function Dashboard() {
       <div className="cf-container">
         <Header active='dashboard' />
 
-        {/* HERO OVERVIEW */}
-        <section className="cf-hero">
-          <div className="cf-hero-content">
-            <div className="cf-hero-text">
-              <h1 className="cf-h1">Visão Geral</h1>
-              <p className="cf-text-body" style={{ marginTop: '0.5rem', maxWidth: '400px' }}>
-                Acompanhe os treinos e o engajamento dos seus alunos em tempo real.
-              </p>
-              <div className="cf-hero-metrics-bar">
-                <div className="cf-metric-mini">
-                  <span className="cf-metric-val">{dashboard.activeTrainees}</span>
-                  <span className="cf-metric-label">Alunos Ativos</span>
-                </div>
-                <div className="cf-metric-mini">
-                  <span className="cf-metric-val">{dashboard.activePlans}</span>
-                  <span className="cf-metric-label">Planos Ativos</span>
-                </div>
-                <div className="cf-metric-mini">
-                  <span className="cf-metric-val">{dashboard.pendings}</span>
-                  <span className="cf-metric-label">Pendências para hoje</span>
-                </div>
-              </div>
+        <section className="cf-page-overview" aria-labelledby="dashboard-title">
+          <div className="cf-page-heading">
+            <div>
+              <span className="cf-page-eyebrow">PAINEL DO PERSONAL</span>
+              <h1 id="dashboard-title">Visão geral</h1>
+              <p>Acompanhe os treinos e o engajamento dos seus alunos em tempo real.</p>
             </div>
-
-            <div className="cf-hero-stats">
+            <Link to="/personal/treinos?novo=1" className="cf-btn cf-btn--primary"><IconPlus /> Novo treinamento</Link>
+          </div>
+          <div className="cf-overview-grid">
+            <div className="cf-overview-card"><span>Alunos ativos</span><strong>{dashboard.activeTrainees}</strong></div>
+            <div className="cf-overview-card"><span>Planos ativos</span><strong>{dashboard.activePlans}</strong></div>
+            <div className="cf-overview-card"><span>Pendências para hoje</span><strong>{dashboard.pendings}</strong></div>
+            <div className="cf-overview-card cf-overview-card--progress">
               {dashboard.workoutsToday.length > 0 && (
                 <div className="cf-progress-circle-wrap">
                   <svg width="64" height="64" viewBox="0 0 100 100">
@@ -191,13 +180,6 @@ export default function Dashboard() {
 
           {/* RIGHT COLUMN: Secondary Info & Activity */}
           <div className="cf-stack">
-
-            {/* ACTIONS PANEL */}
-            <div className="cf-panel" style={{ backgroundColor: 'transparent', border: 'none', boxShadow: 'none' }}>
-              <Link to="/personal/treinos?novo=1" className="cf-btn cf-btn--primary" style={{ width: '100%', padding: '1rem', fontSize: '1rem' }}>
-                <IconPlus /> Novo Treinamento
-              </Link>
-            </div>
 
             {/* ATTENTION REQUIRED */}
             <div className="cf-panel">

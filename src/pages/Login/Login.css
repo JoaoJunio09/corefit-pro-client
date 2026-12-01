@@ -33,32 +33,15 @@
 .cf-login-brand {
   display: flex;
   align-items: center;
-  gap: 2px;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
+  justify-content: center;
   width: fit-content;
   position: relative;
 }
-.cf-login-brand > span:not(.cf-brand-mark) {
-  font-weight: 400;
-}
-.cf-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-right: 10px;
-  background: #d0ed84;
-  color: #173a2c;
-  border-radius: 11px;
-}
-.cf-login-brand i {
-  width: 6px;
-  height: 6px;
-  background: #d0ed84;
-  border-radius: 50%;
-  margin: 0 0 14px 5px;
+.cf-login-brand img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }
 .cf-login-editorial {
   position: relative;
@@ -309,10 +292,17 @@
 }
 .cf-login-entry-footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   color: #63715f;
   font-size: 10px;
   gap: 15px;
+}
+.cf-login-entry-footer > img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 .cf-login-entry-footer span {
   color: #8d9386;

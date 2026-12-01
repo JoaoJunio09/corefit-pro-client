@@ -6,14 +6,20 @@ import {
   EyeOff,
   ArrowRight,
   LockKeyhole,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { Navigate } from "react-router-dom";
 import { accountHome, useAuthContext } from "../../context/AuthContext";
+import { useThemeContext } from "../../context/ThemeContext";
+import corefitproSymbol from "../../assets/corefitpro-symbol.png";
 import useLogin from "./hooks/useLogin";
 import "./Login.css";
+import "./Login.theme.css";
 
 export default function LoginPage() {
   const { auth } = useAuthContext();
+  const { theme, setTheme } = useThemeContext();
   const {
     form,
     handleOnChange,
@@ -29,11 +35,7 @@ export default function LoginPage() {
     <main className="cf-login">
       <section className="cf-login-story" aria-label="CorefitPro">
         <a href="/login" className="cf-login-brand">
-          <span className="cf-brand-mark">
-            <Dumbbell size={24} />
-          </span>
-          corefit<span>pro</span>
-          <i />
+          <img src={corefitproSymbol} alt="CorefitPro" />
         </a>
         <div className="cf-login-editorial">
           <span className="cf-login-overline">MOVIMENTO COM DIREÇÃO</span>
@@ -82,7 +84,18 @@ export default function LoginPage() {
       <section className="cf-login-entry">
         <div className="cf-login-entry-top">
           <span>SEU ESPAÇO DE EVOLUÇÃO</span>
-          <LockKeyhole size={17} />
+          <div className="cf-login-entry-actions">
+            <LockKeyhole size={18} aria-hidden="true" />
+            <button
+              type="button"
+              className="cf-login-theme-toggle"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+              title={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+            >
+              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
         </div>
         <div className="cf-login-form-wrap">
           <span className="cf-login-kicker">BOM TER VOCÊ AQUI</span>
@@ -155,7 +168,8 @@ export default function LoginPage() {
           </div>
         </div>
         <footer className="cf-login-entry-footer">
-          CorefitPro <span>Planejamento que vira evolução.</span>
+          <img src={corefitproSymbol} alt="" aria-hidden="true" />
+          <span>Planejamento que vira evolução.</span>
         </footer>
       </section>
     </main>

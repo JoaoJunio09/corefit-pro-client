@@ -1,0 +1,196 @@
+/*
+ * Tema neutro para aplicativos, sistemas e SaaS.
+ *
+ * Os valores iniciais reproduzem a linguagem visual do Corefitpro. Preserve a
+ * estrutura, a geometria e as relações entre as famílias de cor. Em um
+ * rebranding, substitua todos os tokens de identidade, editorial e portal.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  /* Tipografia */
+  --ui-font-body: 'Inter', sans-serif;
+  --ui-font-heading: 'Manrope', sans-serif;
+  --ui-font-mono: 'JetBrains Mono', monospace;
+
+  /* Geometria */
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-xl: 20px;
+  --ui-radius-hero: 24px;
+  --ui-radius-full: 9999px;
+
+  /* Espaçamento */
+  --ui-space-xs: 4px;
+  --ui-space-sm: 8px;
+  --ui-space-md: 16px;
+  --ui-space-lg: 24px;
+  --ui-space-xl: 32px;
+  --ui-space-2xl: 48px;
+
+  /* Movimento */
+  --ui-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Estrutura */
+  --ui-content-max: 1400px;
+  --ui-header-height: 72px;
+  --ui-control-height: 44px;
+  --ui-z-header: 100;
+  --ui-z-overlay: 200;
+  --ui-z-toast: 300;
+}
+
+html[data-theme='light'],
+[data-theme='light'] {
+  /* Neutros */
+  --ui-bg: #F4F5F7;
+  --ui-surface: #FFFFFF;
+  --ui-surface-hero: #FFFFFF;
+  --ui-surface-hover: #F8F9FA;
+  --ui-surface-elevated: #FFFFFF;
+
+  --ui-text-primary: #111418;
+  --ui-text-secondary: #565E68;
+  --ui-text-muted: #9AA4B0;
+  --ui-on-primary: #FFFFFF;
+
+  --ui-border: #E6E9EE;
+  --ui-border-strong: #D1D7E0;
+  --ui-divider: rgba(0, 0, 0, 0.06);
+
+  --ui-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.03);
+  --ui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.05);
+  --ui-shadow-floating: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+
+  /* IDENTIDADE — edite este bloco */
+  --ui-primary: #E84833;
+  --ui-primary-hover: #D63925;
+  --ui-primary-soft: #FDECEA;
+  --ui-primary-alpha: rgba(232, 72, 51, 0.10);
+  --ui-accent: #FF8A00;
+  --ui-focus-ring: rgba(232, 72, 51, 0.32);
+  --ui-focus-outline: #84AA62;
+  --ui-preference-accent: #92B770;
+
+  /* Estados semânticos */
+  --ui-success: #10B981;
+  --ui-success-bg: #D1FAE5;
+  --ui-warning: #F59E0B;
+  --ui-warning-bg: #FEF3C7;
+  --ui-pending: #94A3B8;
+  --ui-pending-bg: #F1F5F9;
+  --ui-danger: #EF4444;
+  --ui-danger-bg: #FEE2E2;
+  --ui-badge-bg: #F1F3F5;
+  --ui-badge-text: #495057;
+
+  /* ÁREA EDITORIAL/AUTENTICAÇÃO — edite junto com a marca */
+  --ui-editorial-bg: #15392B;
+  --ui-editorial-surface: #F5F4EE;
+  --ui-editorial-text: #F7F8ED;
+  --ui-editorial-muted: #BDCDBF;
+  --ui-editorial-accent: #D0ED84;
+  --ui-editorial-border: rgba(166, 202, 135, 0.31);
+  --ui-editorial-action: #244D35;
+  --ui-editorial-action-hover: #346645;
+
+  /* PORTAL — pode acompanhar a marca ou ter subidentidade */
+  --ui-portal-accent: #9BC56C;
+  --ui-portal-action: #C8E98B;
+  --ui-portal-accent-text: #203724;
+  --ui-portal-hero: #224634;
+  --ui-portal-hero-text: #F5F6EB;
+  --ui-portal-hero-muted: #BDCDB8;
+  --ui-portal-completed: #91B866;
+  --ui-portal-completed-text: #193D27;
+  --ui-logo-backdrop: #F4F5F7;
+}
+
+html[data-theme='dark'],
+[data-theme='dark'] {
+  /* Neutros */
+  --ui-bg: #0B0D10;
+  --ui-surface: #15181E;
+  --ui-surface-hero: #15181E;
+  --ui-surface-hover: #1C2027;
+  --ui-surface-elevated: #1F232B;
+
+  --ui-text-primary: #F8F9FA;
+  --ui-text-secondary: #9AA4B0;
+  --ui-text-muted: #646E7A;
+  --ui-on-primary: #FFFFFF;
+
+  --ui-border: #222730;
+  --ui-border-strong: #333945;
+  --ui-divider: rgba(255, 255, 255, 0.05);
+
+  --ui-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.20);
+  --ui-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.40);
+  --ui-shadow-floating: 0 12px 32px -4px rgba(0, 0, 0, 0.60);
+
+  /* IDENTIDADE — edite este bloco */
+  --ui-primary: #F0533C;
+  --ui-primary-hover: #FF6A54;
+  --ui-primary-soft: rgba(240, 83, 60, 0.15);
+  --ui-primary-alpha: rgba(240, 83, 60, 0.10);
+  --ui-accent: #FFA033;
+  --ui-focus-ring: rgba(240, 83, 60, 0.38);
+  --ui-focus-outline: #84AA62;
+  --ui-preference-accent: #92B770;
+
+  /* Estados semânticos */
+  --ui-success: #10B981;
+  --ui-success-bg: rgba(16, 185, 129, 0.15);
+  --ui-warning: #F59E0B;
+  --ui-warning-bg: rgba(245, 158, 11, 0.15);
+  --ui-pending: #64748B;
+  --ui-pending-bg: rgba(100, 116, 139, 0.15);
+  --ui-danger: #F87171;
+  --ui-danger-bg: rgba(248, 113, 113, 0.15);
+  --ui-badge-bg: #222730;
+  --ui-badge-text: #9AA4B0;
+
+  /* ÁREA EDITORIAL/AUTENTICAÇÃO */
+  /* O login canônico mantém a mesma paleta editorial nos dois temas. */
+  --ui-editorial-bg: #15392B;
+  --ui-editorial-surface: #F5F4EE;
+  --ui-editorial-text: #F7F8ED;
+  --ui-editorial-muted: #BDCDBF;
+  --ui-editorial-accent: #D0ED84;
+  --ui-editorial-border: rgba(166, 202, 135, 0.31);
+  --ui-editorial-action: #244D35;
+  --ui-editorial-action-hover: #346645;
+
+  /* PORTAL */
+  --ui-portal-accent: #9BC56C;
+  --ui-portal-action: #C8E98B;
+  --ui-portal-accent-text: #203724;
+  --ui-portal-hero: #224634;
+  --ui-portal-hero-text: #F5F6EB;
+  --ui-portal-hero-muted: #BDCDB8;
+  --ui-portal-completed: #91B866;
+  --ui-portal-completed-text: #193D27;
+  --ui-logo-backdrop: #F4F5F7;
+}
+
+/* Exemplo alternativo: empresa de construção.
+ * Copie estes valores para os blocos de identidade acima.
+ *
+ * Light:
+ * --ui-primary: #1F4E5F;
+ * --ui-primary-hover: #173D4B;
+ * --ui-primary-soft: #E8F1F4;
+ * --ui-primary-alpha: rgba(31, 78, 95, 0.12);
+ * --ui-accent: #C58A2A;
+ *
+ * Dark:
+ * --ui-primary: #63A7B8;
+ * --ui-primary-hover: #7CBAC8;
+ * --ui-primary-soft: rgba(99, 167, 184, 0.16);
+ * --ui-primary-alpha: rgba(99, 167, 184, 0.12);
+ * --ui-accent: #E2B35B;
+ */

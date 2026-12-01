@@ -884,11 +884,18 @@ export default function AlunosPage() {
             )}
           </div>
         ) : (
-          <div>
-            <div className="cf-alunos-actions">
-              <button className="cf-btn cf-btn--primary" onClick={openCreate}>
-                <Icons.Plus /> Novo Aluno
-              </button>
+          <div className="cf-alunos-library">
+            <div className="cf-page-heading">
+              <div>
+                <span className="cf-page-eyebrow">GESTÃO DE ALUNOS</span>
+                <h1>Alunos</h1>
+                <p>Acompanhe cada aluno, suas avaliações e o progresso dos treinos.</p>
+              </div>
+              <button className="cf-btn cf-btn--primary" onClick={openCreate}><Icons.Plus /> Novo aluno</button>
+            </div>
+            <div className="cf-overview-grid cf-overview-grid--students">
+              <div className="cf-overview-card"><span>Alunos cadastrados</span><strong>{trainees.length}</strong></div>
+              <div className="cf-overview-card"><span>Em movimento nesta semana</span><strong>{trainees.filter(trainee => trainee.weeklyProgressPercentage > 0).length}</strong></div>
             </div>
             <div className="cf-toolbar">
               <div className="cf-search-box">
