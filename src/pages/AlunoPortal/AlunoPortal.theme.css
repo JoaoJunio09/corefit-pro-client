@@ -10,6 +10,12 @@
   color: var(--cf-text-primary);
 }
 .cf-student-shell { width: min(1400px, 100%); padding: 24px; }
+.cf-student-intro > div,
+.cf-student-detail-heading > div,
+.cf-student-exercise-title > div { min-width: 0; }
+.cf-student-intro h1,
+.cf-student-detail-heading h1,
+.cf-student-exercise h2 { overflow-wrap: anywhere; }
 .cf-student-header {
   position: sticky; top: 16px; z-index: 20;
   height: 72px; gap: 20px; padding: 0 24px; margin-bottom: 32px;
@@ -26,7 +32,7 @@
 .cf-student-eyebrow { color: var(--cf-primary); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 .cf-student-intro h1 { font-size: clamp(28px, 3vw, 36px); color: var(--cf-text-primary); }
 .cf-student-intro p, .cf-student-week-label { color: var(--cf-text-secondary); }
-.cf-student-overview { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 18px; }
+.cf-student-overview { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; }
 .cf-student-today, .cf-student-progress, .cf-student-plan,
 .cf-student-day, .cf-student-exercise, .cf-student-completion,
 .cf-student-empty {

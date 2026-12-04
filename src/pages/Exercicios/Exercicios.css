@@ -33,6 +33,7 @@
 
 .ex-container {
   max-width: 1400px;
+  min-width: 0;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -101,6 +102,7 @@
   border-radius: 12px;
   padding: 0.65rem 1rem;
   flex: 1;
+  min-width: 0;
   max-width: 100%;
   color: var(--cf-text-muted);
   transition: all 0.2s ease;
@@ -119,6 +121,7 @@
   outline: none;
   font-size: 0.95rem;
   width: 100%;
+  min-width: 0;
   color: var(--cf-text-primary);
   font-family: inherit;
 }
@@ -193,19 +196,20 @@
 }
 
 @media (min-width: 640px) {
-  .ex-grid { grid-template-columns: repeat(2, 1fr); }
+  .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
-  .ex-grid { grid-template-columns: repeat(3, 1fr); }
+  .ex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1280px) {
-  .ex-grid { grid-template-columns: repeat(4, 1fr); }
+  .ex-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Card Visual */
 .ex-card {
+  min-width: 0;
   background-color: var(--cf-surface);
   border: 1px solid var(--cf-border);
   border-radius: 16px;
@@ -425,6 +429,7 @@
   border: 1px solid var(--cf-border);
   border-radius: 20px;
   width: 100%;
+  min-width: 0;
   max-width: 640px;
   max-height: 90vh;
   overflow-y: auto;
@@ -441,6 +446,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
 }
 
 .ex-modal-body {
@@ -448,6 +454,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 /* Área de Mídia Detalhada */
@@ -545,6 +552,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
+  flex-wrap: wrap;
   background-color: var(--cf-bg);
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -760,7 +768,12 @@
 }
 
 @media (min-width: 520px) {
-  .ex-form-row { grid-template-columns: repeat(2, 1fr); }
+  .ex-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ex-page-wrapper { padding: 1rem 0.75rem 3rem; }
+  .ex-modal-header, .ex-modal-body, .ex-modal-footer { padding: 1.25rem; }
+  .ex-modal-footer > * { flex: 1; }
 }
 
 /* Empty States */

@@ -21,6 +21,7 @@
   --cf-space-xl: 32px;
   
   width: 100%;
+  min-width: 0;
 }
 
 .cf-alunos-page--creating {
@@ -147,6 +148,7 @@
   gap: 18px;
 }
 .cf-alunos-page .cf-aluno-card {
+  min-width: 0;
   background: var(--cf-surface);
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-xl);
@@ -175,6 +177,12 @@
   align-items: center;
   gap: var(--cf-space-md);
   margin-bottom: var(--cf-space-md);
+  min-width: 0;
+}
+.cf-alunos-page .cf-aluno-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .cf-alunos-page .cf-avatar {
   width: 52px;
@@ -305,6 +313,8 @@
 }
 .cf-alunos-page .cf-detail-main-info {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .cf-alunos-page .cf-detail-main-info h2 {
   margin: 0 0 6px 0;
@@ -334,7 +344,7 @@
   padding: var(--cf-space-lg) var(--cf-space-xl);
   margin-bottom: var(--cf-space-xl);
   display: grid;
-  grid-template-columns: 1fr 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: var(--cf-space-xl);
   align-items: start;
 }
@@ -927,7 +937,7 @@ html[data-theme='light'] .cf-alunos-page .cf-eval-item {
 
 .cf-alunos-page .cf-calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--cf-space-md);
 }
 @media (max-width: 1024px) {
@@ -941,6 +951,7 @@ html[data-theme='light'] .cf-alunos-page .cf-eval-item {
   }
 }
 .cf-alunos-page .cf-day-card {
+  min-width: 0;
   background: var(--cf-surface-elevated);
   border: 1px solid var(--cf-border);
   border-radius: var(--cf-radius-lg);
@@ -1439,6 +1450,7 @@ html[data-theme='light'] .cf-alunos-page .cf-eval-item {
 
 .cf-alunos-page .cf-trainee-panel {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 1.5rem;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -1562,6 +1574,11 @@ html[data-theme='light'] .cf-alunos-page .cf-eval-item {
 }
 
 @media (max-width: 480px) {
+  .cf-alunos-page .cf-card-header { flex-wrap: wrap; }
+  .cf-alunos-page .cf-status-badge { margin-left: 0; }
+  .cf-alunos-page .cf-aluno-detail-hero { padding: var(--cf-space-md); }
+  .cf-alunos-page .cf-plan-context-strip,
+  .cf-alunos-page .cf-calendar-panel { padding: var(--cf-space-md); }
   .cf-alunos-page .cf-trainee-panel {
     border-radius: var(--cf-radius-lg);
   }

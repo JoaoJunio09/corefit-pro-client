@@ -26,6 +26,7 @@
 
 .tr-container {
   max-width: 1400px; /* Levemente mais estreito para melhor legibilidade */
+  min-width: 0;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -150,6 +151,7 @@
   border-radius: 12px; /* Mudança de pill para rounded rect suave */
   padding: 0.6rem 1rem;
   flex: 1;
+  min-width: 0;
   max-width: 100%;
   color: var(--cf-text-muted);
   transition: all 0.2s ease;
@@ -166,6 +168,7 @@
   outline: none;
   font-size: 0.95rem;
   width: 100%;
+  min-width: 0;
   color: var(--cf-text-primary);
   font-family: inherit;
 }
@@ -180,13 +183,14 @@
   gap: 1.25rem;
 }
 @media (min-width: 768px) {
-  .tr-grid { grid-template-columns: repeat(2, 1fr); }
+  .tr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .tr-grid { grid-template-columns: repeat(3, 1fr); }
+  .tr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .tr-card {
+  min-width: 0;
   background-color: var(--cf-surface);
   border: 1px solid var(--cf-border);
   border-radius: 16px; /* Raio levemente reduzido para mais sofisticação */
@@ -249,6 +253,7 @@
 
 /* Painéis (Formulários/Detalhes) */
 .tr-panel {
+  min-width: 0;
   background-color: var(--cf-surface);
   border: 1px solid var(--cf-border);
   border-radius: 16px;
@@ -273,7 +278,10 @@
   flex-direction: column;
   gap: 0.5rem;
   flex: 1;
+  min-width: 0;
 }
+.tr-form-group input,
+.tr-form-group textarea { width: 100%; min-width: 0; }
 .tr-form-group label {
   font-size: 0.85rem;
   font-weight: 500;
@@ -332,6 +340,7 @@
 .tr-dropdown-item:last-child { border-bottom: none; }
 .tr-dropdown-item:hover { background-color: var(--cf-surface-hover); }
 .tr-dropdown-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.tr-dropdown-info, .tr-ex-info { min-width: 0; overflow-wrap: anywhere; }
 .tr-ex-name { font-weight: 600; color: var(--cf-text-primary); font-size: 0.95rem; }
 .tr-ex-group { font-size: 0.75rem; color: var(--cf-text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;}
 .tr-dropdown-action { font-size: 0.85rem; font-weight: 600; color: var(--cf-primary); opacity: 0; transition: opacity 0.2s; }
@@ -378,6 +387,7 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  min-width: 0;
   padding: 1rem;
   border-radius: 10px;
   background-color: transparent;
@@ -432,7 +442,7 @@
 .tr-modal {
   background-color: var(--cf-surface);
   border-radius: 20px;
-  padding: 2.5rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
   width: 90%;
   max-width: 440px;
   box-shadow: var(--cf-shadow-md);
@@ -446,4 +456,11 @@
   justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 1rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .tr-page-wrapper { padding: 1rem 0.75rem 3rem; }
+  .tr-panel { padding: 1.25rem; }
+  .tr-dropdown-item, .tr-config-header { gap: 0.75rem; }
+  .tr-exercise-row { gap: 0.75rem; }
 }

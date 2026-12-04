@@ -17,6 +17,14 @@ O inventário dos 53 exercícios oficiais, as dimensões, os formatos e os nomes
 
 A API usa `http://localhost:8080` no desenvolvimento e `https://corefit-pro-production.up.railway.app` em produção. Para mudar os endereços localmente, copie `.env.example` para `.env.local`, ajuste `VITE_API_URL_DEV` e `VITE_API_URL_PROD` e reinicie o Vite. Em produção, configure `VITE_API_URL_PROD` nas variáveis de ambiente da hospedagem. Configure também a origem do frontend em `cors.originPatterns` no backend. Na hospedagem, redirecione rotas do frontend para `index.html` para suportar navegação direta.
 
+## Publicação na Vercel
+
+Configure o **Root Directory** da Vercel para a pasta que contém este `package.json` e o `vercel.json` da raiz. Use `npm run build` como comando de build e `dist` como diretório de saída.
+
+O `vercel.json` da raiz encaminha as rotas para `index.html`, permitindo abrir links diretamente e atualizar páginas com F5 usando o React Router. Arquivos de configuração dentro de `src/services` não configuram a hospedagem. Depois de alterar essa configuração, faça um novo deploy.
+
+Para verificar o deploy, abra diretamente `/login`, `/personal/alunos` e `/aluno`, e atualize cada página. O aplicativo deve carregar; rotas protegidas podem encaminhar para o login conforme a sessão e o perfil.
+
 ## Contas de desenvolvimento
 
 As contas iniciais do banco usam o primeiro nome em minúsculas como usuário e senha, conforme os seeds existentes:

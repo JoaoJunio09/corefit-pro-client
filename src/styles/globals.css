@@ -15,6 +15,7 @@ button:disabled{cursor:not-allowed;opacity:.6}button:focus-visible,a:focus-visib
 
 html, body, #root {
   width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   background-color: var(--color-bg);
   color: var(--color-text);
@@ -23,6 +24,15 @@ html, body, #root {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+img, video, iframe {
+  max-width: 100%;
 }
 
 /* Tipografia Base */
@@ -76,6 +86,9 @@ body,
   gap: 24px;
   padding: 8px 0 4px;
 }
+.cf-page-heading > div { min-width: 0; }
+.cf-page-heading h1,
+.cf-page-heading p { overflow-wrap: anywhere; }
 .cf-page-eyebrow {
   display: block;
   margin-bottom: 8px;
@@ -136,8 +149,9 @@ body,
 }
 @media (max-width: 600px) {
   .cf-page-heading { align-items: flex-start; flex-direction: column; }
-  .cf-page-heading .cf-btn { width: 100%; }
+  .cf-page-heading .cf-btn { width: 100%; white-space: normal; }
   .cf-overview-grid { gap: 10px; }
+  .cf-overview-grid--students { grid-template-columns: minmax(0, 1fr); }
   .cf-overview-card { min-height: 100px; padding: 16px; }
   .cf-overview-card > strong { font-size: 1.5rem; }
   .cf-overview-card--progress { grid-column: 1 / -1; }
